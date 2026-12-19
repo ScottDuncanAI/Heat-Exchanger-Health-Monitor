@@ -157,13 +157,33 @@ def _card(row: pd.Series, i: int) -> str:
         readings = json.loads(row["readings"]) if isinstance(row.get("readings"), str) else {}
     except ValueError:
         readings = {}
+    def num(x):
+        return fmt(x, 4 if abs(x) < 0.05 else 2)
+
+    def plain(x):
+        if isinstance(x, bool):
+            return "yes" if x else "no"
+        if isinstance(x, (int, float)):
+            return num(x)
+        if isinstance(x, list):
+            return ", ".join(plain(y) for y in x if y is not None and not isinstance(y, (dict, list)))
+        return str(x)
+
     lines = []
     for name, v in readings.items():
+        label = name.replace("_", " ")
+        if v is None or v == [] or v == "":
+            continue
         if isinstance(v, dict):
-            parts = [f"{k} {fmt(v[k], 4 if abs(v[k] or 0) < 0.05 else 2)}" for k in ("actual", "normal") if isinstance(v.get(k), (int, float))]
-            lines.append(f"<li>{esc(name)}: {esc(', '.join(parts))} {esc(v.get('unit', ''))}</li>")
+            if any(isinstance(v.get(k), (int, float)) for k in ("actual", "normal")):
+                parts = [f"{k} {num(v[k])}" for k in ("actual", "normal") if isinstance(v.get(k), (int, float))]
+                lines.append(f"<li>{esc(label)}: {esc(', '.join(parts))} {esc(v.get('unit', ''))}</li>")
+            else:
+                parts = [f"{k.replace('_', ' ')} {plain(x)}" for k, x in v.items() if x is not None and not isinstance(x, (dict, list))]
+                if parts:
+                    lines.append(f"<li>{esc(label)}: {esc(', '.join(parts))}</li>")
         else:
-            lines.append(f"<li>{esc(name)}: {esc(v)}</li>")
+            lines.append(f"<li>{esc(label)}: {esc(plain(v))}</li>")
     asset = f"{row['asset']}: " if row.get("asset") else ""
     return f"""<article class="card" id="evidence-{i}"><h3>{esc(asset + str(row.get('title') or row.get('code')))}</h3>
 <p><strong>Status:</strong> {esc(row.get('status'))} · <strong>Confidence:</strong> {esc(row.get('confidence'))} · {esc(short_window(row.get('start'), row.get('end')))}</p>
