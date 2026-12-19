@@ -1,0 +1,172 @@
+{
+  "input_timezone": "UTC",
+  "interval_minutes": 60,
+  "economics": {
+    "currency": "USD",
+    "annual_hours": 8000
+  },
+  "exchangers": [
+    {
+      "id": "E-301",
+      "service": "Feed/effluent heat recovery",
+      "arrangement": "shell_and_tube",
+      "shell_passes": 2,
+      "area_ft2": 650,
+      "hot": {
+        "side": "tube",
+        "cp": 0.62,
+        "fluid": "Reactor effluent"
+      },
+      "cold": {
+        "side": "shell",
+        "cp": 0.6,
+        "fluid": "Feed"
+      },
+      "rf_design": 0.003,
+      "tags": {
+        "hot_in_temp": "TI-301",
+        "hot_out_temp": "TI-302",
+        "cold_in_temp": "TI-303",
+        "cold_out_temp": "TI-304",
+        "hot_flow": {
+          "source": "FT-305",
+          "source_unit": "gpm",
+          "scale": 425.34,
+          "note": "500.4 lb/h per gpm × SG 0.85"
+        },
+        "cold_flow": {
+          "source": "FT-305",
+          "source_unit": "gpm",
+          "scale": 425.34
+        },
+        "shell_dp": "PDT-301",
+        "bypass_valve": "HV-302"
+      },
+      "baseline_utc": [
+        "2025-05-01T00:00:00Z",
+        "2025-05-08T00:00:00Z"
+      ],
+      "economics": {
+        "route": "heat_recovery",
+        "price": 12.0,
+        "co2_kg_per_unit": 66.0,
+        "note": "Lost recovery is made up by steam heater E-302: steam at 12 USD and 66 kg CO2 per MMBtu delivered"
+      },
+      "cleaning_cost": 40000,
+      "film_coefficients": {
+        "h_tube": 190,
+        "m_tube": 75000,
+        "h_shell": 170,
+        "m_shell": 75000,
+        "note": "From the TEMA datasheet: design film coefficients at design flows"
+      }
+    },
+    {
+      "id": "E-310",
+      "service": "Product cooler, cooling water",
+      "arrangement": "shell_and_tube",
+      "shell_passes": 1,
+      "area_ft2": 900,
+      "hot": {
+        "side": "shell",
+        "cp": 0.62,
+        "fluid": "Effluent"
+      },
+      "cold": {
+        "side": "tube",
+        "cp": 1.0,
+        "fluid": "Cooling water"
+      },
+      "rf_design": 0.002,
+      "tags": {
+        "hot_in_temp": "TI-302",
+        "hot_out_temp": "TI-311",
+        "cold_in_temp": "TI-312",
+        "cold_out_temp": "TI-313",
+        "hot_flow": {
+          "source": "FT-305",
+          "source_unit": "gpm",
+          "scale": 425.34
+        },
+        "cold_flow": {
+          "source": "FT-310",
+          "source_unit": "gpm",
+          "scale": 500.4
+        },
+        "tube_dp": "PDT-310",
+        "cw_valve": "TV-310"
+      },
+      "baseline_utc": [
+        "2025-05-01T00:00:00Z",
+        "2025-05-08T00:00:00Z"
+      ],
+      "outlet_limit": {
+        "role": "hot_out_temp",
+        "max": 112
+      },
+      "economics": {
+        "route": "none",
+        "note": "Outlet temperature is controlled; fouling shows as cooling water demand, not lost duty"
+      },
+      "film_coefficients": {
+        "h_tube": 380,
+        "m_tube": 250000,
+        "h_shell": 270,
+        "m_shell": 75000,
+        "note": "From the TEMA datasheet: design film coefficients at design flows"
+      }
+    }
+  ],
+  "pid_review": {
+    "source": "examples/demo/pid.svg (simulated P&ID)",
+    "items": {
+      "missing_temperature": {
+        "status": "present",
+        "evidence": "TI on all eight exchanger nozzles"
+      },
+      "missing_flow": {
+        "status": "not_shown",
+        "assets": [
+          "E-301"
+        ],
+        "evidence": "FT-305 is the only E-301 flow; both sides use it"
+      },
+      "dp_transmitters": {
+        "status": "not_shown",
+        "assets": [
+          "E-301"
+        ],
+        "evidence": "PDT-301 on the shell side only; no tube-side ΔP"
+      },
+      "spare_exchanger": {
+        "status": "not_shown",
+        "evidence": "Single E-301 and E-310 with no parallel shell"
+      },
+      "online_cleaning": {
+        "status": "not_shown",
+        "assets": [
+          "E-310"
+        ],
+        "evidence": "No ball or brush system on the CW inlet"
+      },
+      "cw_treatment": {
+        "status": "unclear",
+        "evidence": "CW treatment is outside the drawing boundary"
+      },
+      "tight_shutoff_bypass": {
+        "status": "not_shown",
+        "assets": [
+          "E-301"
+        ],
+        "evidence": "HV-302 is a globe valve with no block valve in the bypass"
+      },
+      "added_area": {
+        "status": "not_shown",
+        "assets": [
+          "E-310"
+        ],
+        "evidence": "Single shell, no spare area"
+      }
+    }
+  }
+}

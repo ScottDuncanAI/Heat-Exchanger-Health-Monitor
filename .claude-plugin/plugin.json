@@ -1,0 +1,10 @@
+{
+  "name": "hx-health",
+  "version": "0.1.0",
+  "description": "Tracks heat exchanger fouling from historian data, tells which side is fouling, forecasts the cleaning date, prices the lost heat transfer, and lists missing equipment from the P&IDs.",
+  "author": { "name": "Scott Duncan", "url": "https://scottduncanai.com/" },
+  "homepage": "https://github.com/ScottDuncanAI/Heat-Exchanger-Health-Monitor",
+  "license": "MIT",
+  "keywords": ["heat-exchanger", "fouling", "energy-efficiency", "process-engineering", "chemical-engineering"],
+  "skills": ["skills/hx-health"]
+}

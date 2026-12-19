@@ -1,0 +1,31 @@
+{
+  "input_timezone": "America/Chicago",
+  "interval_minutes": 60,
+  "economics": {"currency": "USD", "annual_hours": 8200},
+  "exchangers": [
+    {
+      "id": "E-101",
+      "service": "Crude preheat",
+      "arrangement": "shell_and_tube",
+      "shell_passes": 1,
+      "area_ft2": 1200,
+      "hot": {"side": "shell", "cp": 0.65, "fluid": "Bottoms product"},
+      "cold": {"side": "tube", "cp": 0.55, "fluid": "Crude feed"},
+      "rf_design": 0.004,
+      "tags": {
+        "hot_in_temp": "TI-1101",
+        "hot_out_temp": "TI-1102",
+        "cold_in_temp": "TI-1103",
+        "cold_out_temp": "TI-1104",
+        "hot_flow": {"source": "FI-1105", "source_unit": "bbl/d", "scale": 11.67, "note": "bbl/d to lb/h at SG 0.80"},
+        "cold_flow": {"source": "FI-1106", "source_unit": "klb/h", "scale": 1000},
+        "tube_dp": "PDI-1107"
+      },
+      "baseline_utc": ["2025-03-02T00:00:00Z", "2025-03-16T00:00:00Z"],
+      "economics": {"route": "heat_recovery", "price": 6.5, "co2_kg_per_unit": 62.0,
+                    "note": "Lost preheat is made up in fired heater H-101"},
+      "cleaning_cost": 60000,
+      "film_coefficients": {"h_tube": 210, "m_tube": 180000, "h_shell": 160, "m_shell": 150000}
+    }
+  ]
+}
